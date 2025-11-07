@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Learned Answers</h2>
+<ul>
+{% for k in rows %}
+  <li><strong>{{ k.question_pattern }}</strong> → {{ k.answer }} <small>({{ k.source }})</small></li>
+{% endfor %}
+</ul>
+{% endblock %}

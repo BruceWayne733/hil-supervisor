@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pending Requests</h2>
+<table>
+  <tr><th>ID</th><th>When</th><th>Customer</th><th>Question</th><th></th></tr>
+  {% for r in pending %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.created_at }}</td>
+    <td>{{ r.customer.name }} ({{ r.customer.phone }})</td>
+    <td>{{ r.question }}</td>
+    <td><a href="/admin/requests/{{ r.id }}">Answer</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Recently Resolved</h3>
+<ul>
+  {% for r in resolved %}
+    <li>#{{ r.id }} — {{ r.question }} → <em>{{ r.resolved_answer }}</em></li>
+  {% endfor %}
+</ul>
+
+<h3>Unresolved (Timed Out)</h3>
+<ul>
+  {% for r in unresolved %}
+    <li>#{{ r.id }} — {{ r.question }}</li>
+  {% endfor %}
+</ul>
+
+<h3>Learned Answers</h3>
+<ul>
+  {% for k in learned %}
+    <li><strong>{{ k.question_pattern }}</strong> → {{ k.answer }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

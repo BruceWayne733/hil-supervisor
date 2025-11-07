@@ -1,0 +1,23 @@
+@'
+# venv & Python junk
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+*.egg-info/
+
+# local db / state
+hil.db
+
+# env / secrets (if any added later)
+.env
+.env.local
+*.sqlite3
+
+# editors
+.vscode/
+.idea/
+.DS_Store
+'@ | Set-Content -Encoding UTF8 .gitignore

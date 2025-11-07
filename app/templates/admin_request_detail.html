@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Help Request #{{ hr.id }}</h2>
+<p><strong>Customer:</strong> {{ hr.customer.name }} — {{ hr.customer.phone }}</p>
+<p><strong>Question:</strong> {{ hr.question }}</p>
+<form method="post" action="/admin/requests/{{ hr.id }}/answer">
+  <label>Supervisor Answer</label>
+  <textarea name="answer" rows="4" required></textarea>
+  <button type="submit">Submit & Notify</button>
+</form>
+{% endblock %}
